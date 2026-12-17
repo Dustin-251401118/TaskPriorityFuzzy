@@ -29,10 +29,10 @@ jobs:
           cd build
           qmake ..\TaskPriorityFuzzy.pro
           mingw32-make -j2
-          windeployqt --release TaskPriorityFuzzy.exe
+          windeployqt --release release\TaskPriorityFuzzy.exe
 
       - name: Upload Windows app
         uses: actions/upload-artifact@v4
         with:
           name: TaskPriorityFuzzy-Windows
-          path: build/
+          path: build/release/
