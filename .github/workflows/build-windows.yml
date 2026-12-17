@@ -20,7 +20,7 @@ jobs:
           target: desktop
           arch: win64_mingw
           tools: tools_mingw1310
-          archives: qtsvg
+          archives: qtbase qtsvg
 
       - name: Build and package
         shell: cmd
