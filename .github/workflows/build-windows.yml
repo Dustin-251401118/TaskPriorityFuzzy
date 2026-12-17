@@ -1,0 +1,38 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          host: windows
+          target: desktop
+          arch: win64_mingw
+          tools: tools_mingw1310
+          modules: qtsvg
+
+      - name: Build and package
+        shell: cmd
+        run: |
+          mkdir build
+          cd build
+          qmake ..\TaskPriorityFuzzy.pro
+          mingw32-make -j2
+          windeployqt --release TaskPriorityFuzzy.exe
+
+      - name: Upload Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: TaskPriorityFuzzy-Windows
+          path: build/
