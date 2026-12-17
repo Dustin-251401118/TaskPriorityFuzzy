@@ -1,5 +1,0 @@
-<RCC>
-    <qresource prefix="/icons">
-        <file alias="task-priority.svg">assets/task-priority.svg</file>
-    </qresource>
-</RCC>
